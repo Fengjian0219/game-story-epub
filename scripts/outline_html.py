@@ -3,7 +3,7 @@
 
 不传 --spec 时自动把 md 的每个小节（## 标题）做成一个片段，按 # 章分组，
 保证任何游戏都能先出一份可用的大纲阅读版；传 --spec 可用人工梳理的梗概
-与片段范围（章/片段/一句大纲），得到与三个交付案例同等的可读效果。
+与片段范围（章/片段/一句大纲），得到完整的可读效果。
 
 用法：
     python outline_html.py <剧情阅读文档.md> --out <书名>_大纲阅读.html \
@@ -75,7 +75,7 @@ def split_units(text, unit):
         if cur is None:
             continue
         if unit == 'chapter' and h2:
-            continue  # 章内的小标题不进正文，和 wing 案例一致
+            continue  # 章内的小标题不进正文
         cur['lines'].append(line)
     if cur:
         units.append(cur)
