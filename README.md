@@ -1,40 +1,28 @@
 # game-story-epub
 
-把任意引擎游戏的剧情按游玩顺序整理成中文文稿并导出 EPUB 的 WorkBuddy Skill。
-默认交付「片段大纲交互 HTML + 纯正文 EPUB」双版本；也支持只有游戏汉化补丁时直接整理剧情。
+把游戏剧情按游玩顺序整理成中文文稿并导出 EPUB 的 WorkBuddy Skill。本仓库只提供**思路与流程**，不附带任何解包工具或服务专属配置。
 
-## 目录
+- `SKILL.md` — 排序铁律、定章思路、翻译与复查、双版本交付要点、常见坑
+- `scripts/translate.py` — OpenAI 兼容接口翻译模板（合批、缓存续传）
+- `.env.example` — 接口端点 / 密钥 / 模型名模板
+- `scripts/` — 通用产出链脚本：术语候选、翻译、体检、审计、EPUB 与大纲 HTML 生成
 
-- `SKILL.md` — 主流程、排序铁律、双版本交付契约、常见坑
-- `scripts/` — 通用脚本（识别引擎 / 解包 / 排序 / 翻译 / 出 EPUB / 审计）
-- `scripts/vendor/` — 各引擎解包辅助脚本（Kirikiri2 / Ren'Py / Tyrano / RPG Maker / YU-RIS / NScripter / LiveMaker / PC-98 / Light Novel）
-- `scripts/cases/` — 历史案例脚本，仅作参考实现，含占位路径，需自行配置
+## 交付形态
 
-## 环境变量（可选）
+默认交付两份：交互 HTML（大纲 + 展开原文 + 搜索）和从它派生的纯正文 EPUB。正文必须逐字来自同一份全文底稿。
 
-隐私相关配置一律不走硬编码，按需设置：
+## 翻译接口
 
-| 变量 | 用途 |
-|---|---|
-| `TRANSLATE_PROXY` | 翻译接口代理地址，如 `http://127.0.0.1:PORT` |
-| `SF_API_KEY` | SiliconFlow 接口密钥（可选后端） |
-| `GAME_TOOLS_DIR` / `GAME_ROOT` | 解包工具与游戏目录 |
-| `NS_TOOLS_DIR` / `NSDEC` | NScripter 工具目录 |
-| `YPF_REPACKER` / `VNTEXTPATCH_BIN` / `TPLUS_ROOT` | YU-RIS / Translator++ 工具路径 |
-| `LIGHTVN_TOOLS` | Light Novel 工具目录 |
-| `ITH_*` / `ACKA_*` / `WING_*` | 案例脚本工作目录占位 |
-
-B 站公益翻译接口为公开端点，无需密钥。
-
-## 用法
-
-在 WorkBuddy 中加载本技能并按 `SKILL.md` 流程执行。脚本可独立运行：
+密钥不写进代码。复制 `.env.example`，填入自己的端点和密钥：
 
 ```bash
-python scripts/unpack.py <游戏目录> <输出目录>
-python scripts/audit_story.py <工作目录>
-python scripts/build.py <工作目录>
+export OPENAI_BASE_URL="https://<your-endpoint>/v1"
+export OPENAI_API_KEY="<your-api-key>"
+export OPENAI_MODEL="<model-name>"
+python scripts/translate.py <工作目录>
 ```
+
+`.gitignore` 已忽略 `.env`，避免误提交。
 
 ## 许可
 
